@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Template - AI Engineer</title>
+    <style>
+      :root {
+        --page-bg: #eef1f4;
+        --paper: #ffffff;
+        --ink: #16202a;
+        --muted: #576574;
+        --line: #d7dde4;
+        --accent: #0f5c4d;
+        --accent-soft: #e8f4f1;
+        --chip: #f3f6f8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #f4f7f9 0%, #ebeff3 100%);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      .topbar {
+        max-width: 980px;
+        margin: 24px auto 0;
+        padding: 0 16px;
+      }
+
+      .guide {
+        background: #13212d;
+        color: #f5f7fa;
+        border-radius: 14px;
+        padding: 14px 18px;
+        box-shadow: 0 10px 30px rgba(19, 33, 45, 0.14);
+      }
+
+      .guide strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+      }
+
+      .guide p {
+        margin: 0;
+        font-size: 13px;
+        color: #d8e1ea;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 18px auto 36px;
+        background: var(--paper);
+        box-shadow: 0 18px 48px rgba(23, 33, 43, 0.12);
+        display: grid;
+        grid-template-columns: 72mm 1fr;
+        overflow: hidden;
+      }
+
+      .sidebar {
+        background:
+          radial-gradient(circle at top left, #1d7b68 0%, transparent 34%),
+          linear-gradient(180deg, #13342f 0%, #183f39 100%);
+        color: #f4f8f6;
+        padding: 28px 22px 28px 24px;
+      }
+
+      .main {
+        padding: 28px 28px 28px 24px;
+      }
+
+      .name {
+        font-size: 28px;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+
+      .role {
+        margin: 8px 0 18px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #d6ece6;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .contact {
+        margin: 0 0 22px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .contact li {
+        margin: 0 0 8px;
+        font-size: 13px;
+        color: #ebf4f1;
+        word-break: break-word;
+      }
+
+      .sidebar-section {
+        margin-top: 22px;
+      }
+
+      .sidebar-section h2,
+      .main section h2 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .sidebar-section h2 {
+        color: #d2ece4;
+      }
+
+      .main section h2 {
+        color: var(--accent);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 6px;
+      }
+
+      .sidebar p,
+      .sidebar li {
+        font-size: 13px;
+        margin: 0;
+      }
+
+      .skill-list,
+      .lang-list,
+      .extra-list {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .skill-list li,
+      .lang-list li,
+      .extra-list li {
+        margin-bottom: 8px;
+        color: #eef7f4;
+      }
+
+      .summary {
+        margin: 0 0 18px;
+        font-size: 14px;
+      }
+
+      section {
+        margin-bottom: 20px;
+      }
+
+      .job {
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+      }
+
+      .job-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: baseline;
+        margin-bottom: 6px;
+      }
+
+      .job-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .job-meta {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .job-company {
+        margin: 0 0 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .bullets {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .bullets li {
+        margin-bottom: 7px;
+        font-size: 13.5px;
+      }
+
+      .project {
+        margin-bottom: 14px;
+        page-break-inside: avoid;
+      }
+
+      .project h3,
+      .education h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+
+      .project p,
+      .education p {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .chip {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: var(--chip);
+        border: 1px solid #e2e8ee;
+        font-size: 12px;
+        color: #29414f;
+      }
+
+      .achievement-note {
+        margin: 0 0 10px;
+        padding: 10px 12px;
+        background: var(--accent-soft);
+        border-left: 3px solid var(--accent);
+        font-size: 12.5px;
+        color: #264640;
+      }
+
+      .footer-note {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          width: auto;
+          min-height: auto;
+          margin: 16px;
+          grid-template-columns: 1fr;
+        }
+
+        .job-header {
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .job-meta {
+          white-space: normal;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        .topbar {
+          display: none;
+        }
+
+        .page {
+          margin: 0;
+          width: auto;
+          min-height: auto;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="guide">
+        <strong>Hướng dẫn dùng nhanh</strong>
+        <p>
+          Sửa trực tiếp các placeholder dạng <code>[[...]]</code> trong file này,
+          mở bằng trình duyệt, rồi chọn <code>Ctrl+P</code> →
+          <code>Save as PDF</code> để xuất CV.
+        </p>
+      </div>
+    </div>
+
+    <main class="page">
+      <aside class="sidebar">
+        <h1 class="name">[[HỌ VÀ TÊN]]</h1>
+        <p class="role">AI Engineer | AI Agent Engineer | Applied AI Engineer</p>
+
+        <ul class="contact">
+          <li>[[Thành phố, Quốc gia]]</li>
+          <li>[[Số điện thoại]]</li>
+          <li>[[Email]]</li>
+          <li>LinkedIn: [[LINKEDIN_URL]]</li>
+          <li>GitHub/Portfolio: [[GITHUB_OR_PORTFOLIO_URL]]</li>
+        </ul>
+
+        <section class="sidebar-section">
+          <h2>Kỹ năng chính</h2>
+          <ul class="skill-list">
+            <li><strong>Ngôn ngữ & Backend:</strong> Python, FastAPI, REST API, async Python, SQL</li>
+            <li><strong>AI / Agent Systems:</strong> AI Agents, Tool Calling, MCP, Multi-agent orchestration, Subagents, Planning workflows, Session persistence, Streaming events</li>
+            <li><strong>Knowledge Systems:</strong> RAG, Hybrid RAG, GraphRAG, LightRAG, vector search, memory search, wiki-based knowledge base</li>
+            <li><strong>Dữ liệu & Hạ tầng:</strong> PostgreSQL, Redis, pgvector, Neo4j, Docker</li>
+            <li><strong>Engineering:</strong> Clean Architecture, workflow automation, tracing, observability, idempotency, human-in-the-loop, integration testing</li>
+          </ul>
+        </section>
+
+        <section class="sidebar-section">
+          <h2>Ngôn ngữ</h2>
+          <ul class="lang-list">
+            <li>Tiếng Việt: Bản ngữ</li>
+            <li>Tiếng Anh: [[Đọc hiểu tài liệu kỹ thuật / Giao tiếp công việc / B1-B2 / ...]]</li>
+          </ul>
+        </section>
+
+        <section class="sidebar-section">
+          <h2>Chứng chỉ / Hoạt động</h2>
+          <ul class="extra-list">
+            <li>[[Chứng chỉ AI / Cloud / Backend nếu có]]</li>
+            <li>[[Open source / side project / technical writing / speaking nếu có]]</li>
+          </ul>
+        </section>
+
+        <section class="sidebar-section education">
+          <h2>Học vấn</h2>
+          <h3>[[Tên trường]]</h3>
+          <p><strong>[[Ngành học]]</strong> | [[Năm bắt đầu]] - [[Năm kết thúc]]</p>
+          <p>[[GPA / đồ án / môn học liên quan nếu muốn thêm]]</p>
+        </section>
+      </aside>
+
+      <div class="main">
+        <section>
+          <h2>Tóm tắt</h2>
+          <p class="summary">
+            Kỹ sư AI với hơn <strong>[[X]] năm kinh nghiệm</strong>, tập trung vào thiết kế và xây dựng hệ thống AI agent chạy production cho bán hàng, chăm sóc khách hàng và vận hành nội bộ. Có thế mạnh về kiến trúc agent gồm orchestration, session/memory, tool calling, MCP, retrieval, multi-agent workflow, control plane nội bộ và cơ chế học tri thức liên tục. Hiểu sâu cách agent vận hành ở mức hệ thống nên có khả năng tận dụng skills, subagent và coding agents để tăng tốc phát triển sản phẩm và delivery kỹ thuật.
+          </p>
+          <div class="chips">
+            <span class="chip">AI Agents</span>
+            <span class="chip">Applied AI</span>
+            <span class="chip">Multi-Agent Systems</span>
+            <span class="chip">MCP</span>
+            <span class="chip">RAG</span>
+            <span class="chip">Agent-Assisted Coding</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Kinh nghiệm làm việc</h2>
+
+          <article class="job">
+            <div class="job-header">
+              <h3 class="job-title">[[AI Engineer / AI Agent Engineer]]</h3>
+              <div class="job-meta">[[Thời gian bắt đầu]] - [[Thời gian kết thúc hoặc Hiện tại]]</div>
+            </div>
+            <p class="job-company">[[Tên công ty / nhóm / dự án]]</p>
+            <ul class="bullets">
+              <li>Thiết kế và xây dựng hệ thống AI agent phục vụ bán hàng và chăm sóc khách hàng, hỗ trợ chốt đơn, trả lời comment/inbox, chăm sóc sau mua và chuyển các trường hợp phức tạp sang nhân viên khi cần.</li>
+              <li>Xây dựng kiến trúc agent production gồm session, memory, tool calling, MCP, retrieval và cơ chế orchestration nhiều bước để agent vận hành ổn định trong môi trường thực tế.</li>
+              <li>Phát triển cơ chế phân tích hội thoại để thu thập và chuẩn hóa dữ liệu khách hàng như khách tiềm năng, khách mới, khách quay lại, nhu cầu mua hàng, tín hiệu follow-up và các trường hợp cần handoff.</li>
+              <li>Thiết kế hệ thống học tri thức mới từ hội thoại thực tế và tài liệu vận hành, có vòng lặp phát hiện nội dung trùng lặp hoặc mâu thuẫn, đưa vào hàng chờ review và cập nhật lại knowledge base theo thời gian.</li>
+              <li>Xây dựng mô hình agent phân cấp với <code>manager agent</code> điều phối các <code>subagent</code>, phù hợp cho CRM, vận hành nội bộ và xử lý case phức tạp.</li>
+              <li>Tích hợp control plane qua Telegram để quản trị chatbot/CRM, hỗ trợ đội vận hành theo dõi case, trace, memory và phản hồi nội bộ trên một kênh tập trung.</li>
+              <li>Tận dụng skills, subagent và coding agents trong quá trình phát triển để tăng tốc nghiên cứu, lên plan, triển khai, kiểm thử và tối ưu hệ thống.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job-header">
+              <h3 class="job-title">[[Software Engineer / Backend Engineer]]</h3>
+              <div class="job-meta">[[Thời gian bắt đầu]] - [[Thời gian kết thúc]]</div>
+            </div>
+            <p class="job-company">[[Tên công ty cũ hoặc dự án khác]]</p>
+            <ul class="bullets">
+              <li>[[Viết 2-4 bullet ngắn về kinh nghiệm trước đó hoặc xóa hẳn mục này nếu không cần]]</li>
+              <li>[[Ví dụ: Xây dựng API, backend services, hệ thống dữ liệu, hoặc automation workflows]]</li>
+            </ul>
+          </article>
+        </section>
+
+        <section>
+          <h2>Dự án nổi bật</h2>
+
+          <article class="project">
+            <h3>Nền tảng AI Agent cho bán hàng và chăm sóc khách hàng</h3>
+            <ul class="bullets">
+              <li>Xây dựng chatbot và hệ thống agent có khả năng tư vấn, chốt đơn, chăm sóc khách hàng sau mua, trả lời comment/inbox và điều phối handoff sang nhân viên.</li>
+              <li>Thiết kế workflow phân tích hội thoại để tự động thu thập thông tin khách hàng, phân loại mức độ ưu tiên và hỗ trợ thống kê, báo cáo vận hành.</li>
+              <li>Áp dụng các kỹ thuật RAG, Hybrid RAG, GraphRAG, LightRAG, wiki docs, vector search và memory search để tăng độ chính xác và khả năng bám ngữ cảnh của agent.</li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <h3>Hệ thống điều phối agent và control plane nội bộ</h3>
+            <ul class="bullets">
+              <li>Thiết kế mô hình <code>manager agent</code> điều phối các agent con cho từng nhóm nhiệm vụ chuyên biệt.</li>
+              <li>Xây dựng control plane qua Telegram và MCP tools để hỗ trợ vận hành chatbot/CRM, theo dõi case, truy xuất trace và xử lý sự cố nội bộ.</li>
+              <li>Tùy biến sâu vào core agent system để khắc phục giới hạn của các framework đóng gói sẵn và tối ưu cho workflow thực tế của doanh nghiệp.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section>
+          <h2>Thành tựu nổi bật</h2>
+          <p class="achievement-note">
+            Điền số liệu thật nếu có. Nếu chưa có, bạn có thể xóa cả mục này trước khi xuất PDF.
+          </p>
+          <ul class="bullets">
+            <li>Giảm thời gian xử lý <strong>[[loại tác vụ]]</strong> từ <strong>[[X]]</strong> xuống <strong>[[Y]]</strong> nhờ áp dụng agent-assisted workflow.</li>
+            <li>Tăng tốc độ triển khai tính năng / xử lý task kỹ thuật khoảng <strong>[[X%]]</strong> bằng cách dùng skills, subagent và coding agents.</li>
+            <li>Tự động hóa <strong>[[X]]%</strong> các luồng <strong>[[chăm sóc khách hàng / xử lý comment / follow-up / báo cáo]]</strong>.</li>
+            <li>Xây dựng <strong>[[số lượng]]</strong> workflow hoặc tool phục vụ <strong>[[CRM / support / sales / internal operations]]</strong>.</li>
+          </ul>
+        </section>
+
+        <p class="footer-note">
+          Gợi ý: nếu muốn CV gọn 1 trang, hãy giữ lại `Tóm tắt`, `Kinh nghiệm chính`, `1-2 dự án nổi bật`, `Kỹ năng`, `Học vấn`.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
